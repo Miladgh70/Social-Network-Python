@@ -1,0 +1,36 @@
++-------------------+
+|      Profile      |
++-------------------+
+| - name: str       |
+| - email: str      |
+| - phone: str      |
++-------------------+
+| + __init__(name, email, phone) |
+| + update(new_name, new_email,  |
+|          new_phone): None      |
+| + __str__(): str               |
++-------------------+
+
+
++---------------------------------------------+
+|               SocialNetwork                 |
++---------------------------------------------+
+| - _profiles: dict[str, Profile]            |
+| - _friendships: dict[str, set[str]]        |
++---------------------------------------------+
+| + __init__()                               |
+| + add_profile(name, email, phone): bool    |
+| + add_friendship(name1, name2): bool       |
+| + get_profile(name): Profile | None        |
+| + list_profiles(): list[str]               |
+| + search_profiles(query): list[Profile]    |
+| + get_friends(name): list[str]             |
+| + update_profile(old_name, new_name,       |
+|       new_email, new_phone): bool          |
+| + delete_profile(name): bool               |
+| + remove_friendship(name1, name2): bool    |
++---------------------------------------------+
+
+Relationship:
+SocialNetwork "uses" Profile (has-many):
+SocialNetwork 1 ---- * Profile
